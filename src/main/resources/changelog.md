@@ -15,3 +15,5 @@ The config screen now has three sections: **Client**, **World**, and **Common**,
 
 ### Common Settings
 **Disabled Materials** - Disable specific materials (e.g. dirt or white_wool) across every display family.
+
+Requires TheDragonLib 1.5.0 or newer.
