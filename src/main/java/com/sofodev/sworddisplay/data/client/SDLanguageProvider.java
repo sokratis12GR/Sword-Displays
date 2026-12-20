@@ -41,8 +41,11 @@ public final class SDLanguageProvider extends LanguageProvider {
         addConfigFamily("rack", "Racks", "rack");
 
         String config = "sworddisplay.configuration.";
+        add(config + "title", "Sword Displays Configuration");
+        add(config + "section.sworddisplay.common.toml", "Common Settings");
+        add(config + "section.sworddisplay.common.toml.title", "Sword Displays Common Settings");
         addCategory(config + "materials", "Materials", "Disable specific materials across every display family.");
-        addOption(config + "materials.disabled", "Disabled Materials", "Materials to disable everywhere, e.g. dirt or white_wool. Use the material part of the block ID (restart required).");
+        addListOption(config + "materials.disabled", "Disabled Materials", "Materials to disable everywhere, e.g. dirt or white_wool. Use the material part of the block ID (restart required).");
 
         // Client config
         add(config + "section.sworddisplay.client.toml", "Client Settings");
@@ -75,8 +78,8 @@ public final class SDLanguageProvider extends LanguageProvider {
         addOption(server + "maces", "Maces", "Allow maces on displays.");
         addOption(server + "other_weapons", "Other Weapons", "Allow any other weapon-enchantable item on displays.");
         addOption(server + "any_item", "Any Item", "Allow any item at all on displays. The denied list still applies.");
-        addOption(server + "allowed_items", "Always Allowed Items", "Extra item IDs that can always be displayed, e.g. minecraft:stick.");
-        addOption(server + "denied_items", "Denied Items", "Item IDs that can never be displayed. Takes priority over every other option.");
+        addListOption(server + "allowed_items", "Always Allowed Items", "Extra item IDs that can always be displayed, e.g. minecraft:stick.");
+        addListOption(server + "denied_items", "Denied Items", "Item IDs that can never be displayed. Takes priority over every other option.");
         addCategory(server + "interaction", "Interaction", "Ownership and redstone behaviour.");
         addOption(server + "owner_only", "Owner Only", "Only the player who placed a weapon can remove or rotate it.");
         addOption(server + "ops_bypass_ownership", "Operators Bypass Ownership", "Operators can remove and rotate weapons owned by other players.");
@@ -92,6 +95,11 @@ public final class SDLanguageProvider extends LanguageProvider {
     private void addOption(String key, String name, String tooltip) {
         add(key, name);
         add(key + ".tooltip", tooltip);
+    }
+
+    private void addListOption(String key, String name, String tooltip) {
+        addOption(key, name, tooltip);
+        add(key + ".button", "Edit " + name);
     }
 
     private void addConfigFamily(String family, String label, String adjective) {

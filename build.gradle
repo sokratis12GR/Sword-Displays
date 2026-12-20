@@ -3,6 +3,7 @@ plugins {
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.147'
     id 'net.darkhax.curseforgegradle' version '1.3.33'
+    id 'com.modrinth.minotaur' version '2.10.0'
     id 'idea'
 }
 
@@ -144,4 +145,47 @@ tasks.register(
 
         mainFile.addRequirement('thedragonlib')
     }
+}
+
+def releaseName = "${mod_name} ${mod_version} for NeoForge ${minecraft_version}"
+
+def changelogFile = file('src/main/resources/changelog.md')
+def changelogText = changelogFile.exists()
+        ? changelogFile.getText('UTF-8')
+        : releaseName
+
+modrinth {
+    token = providers.gradleProperty('modrinth_api_token')
+            .orElse(providers.environmentVariable('MODRINTH_TOKEN')).orNull
+
+    projectId = providers.gradleProperty('modrinth_project_id').orNull
+
+    versionNumber = "${minecraft_version}-${mod_version}"
+    versionName = releaseName
+    versionType = 'release'
+
+    uploadFile = tasks.named('jar').get()
+
+    gameVersions = [minecraft_version.toString()]
+    loaders = ['neoforge']
+
+    dependencies {
+        required.project 'thedragonlib'
+    }
+
+    changelog = changelogText
+}
+
+tasks.register('publishModrinth') {
+    group = 'publishing'
+    description = "Publishes ${mod_name} ${mod_version} for NeoForge to Modrinth"
+
+    dependsOn tasks.named('modrinth')
+}
+
+tasks.register('publishAll') {
+    group = 'publishing'
+    description = "Publishes ${mod_name} ${mod_version} for NeoForge to CurseForge and Modrinth"
+
+    dependsOn 'publishCurseForge', 'publishModrinth'
 }
