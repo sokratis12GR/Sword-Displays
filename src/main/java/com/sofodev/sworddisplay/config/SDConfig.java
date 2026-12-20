@@ -1,8 +1,16 @@
 package com.sofodev.sworddisplay.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import com.sofodev.sworddisplay.blocks.*;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class SDConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -21,6 +29,13 @@ public final class SDConfig {
     public static final ModConfigSpec.BooleanValue RACK_DISPLAY;
     public static final ModConfigSpec.BooleanValue RACK_CASE;
     public static final ModConfigSpec.BooleanValue RACK_WALL;
+
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_MATERIALS;
+
+    private static final String[] DISPLAY_SUFFIXES = {"_sword_display", "_sword_case", "_wall_display"};
+    private static final Map<Block, String> MATERIAL_CACHE = new ConcurrentHashMap<>();
+    private static List<? extends String> cachedDisabledSource;
+    private static Set<String> cachedDisabled = Set.of();
 
     static {
         BUILDER.translation("sworddisplay.configuration.original").push("original");
@@ -43,6 +58,12 @@ public final class SDConfig {
         RACK_CASE = enabled("rack", "case");
         RACK_WALL = enabled("rack", "wall");
         BUILDER.pop();
+
+        BUILDER.translation("sworddisplay.configuration.materials").push("materials");
+        DISABLED_MATERIALS = BUILDER.translation("sworddisplay.configuration.materials.disabled")
+                .comment("Materials to disable across every display family, e.g. [\"dirt\", \"white_wool\"]. Use the material part of the block ID (restart required).")
+                .defineListAllowEmpty("disabled", List.of(), () -> "", o -> o instanceof String);
+        BUILDER.pop();
     }
 
     public static final ModConfigSpec SPEC = BUILDER.build();
@@ -61,6 +82,33 @@ public final class SDConfig {
 
     public static boolean isEnabled(Block block) {
         if (!SPEC.isLoaded()) return true;
+        if (isMaterialDisabled(block)) return false;
+        return isTypeEnabled(block);
+    }
+
+    private static boolean isMaterialDisabled(Block block) {
+        List<? extends String> source = DISABLED_MATERIALS.get();
+        if (source.isEmpty()) return false;
+        if (source != cachedDisabledSource) {
+            Set<String> set = new HashSet<>();
+            for (String s : source) set.add(s.trim().toLowerCase(Locale.ROOT));
+            cachedDisabled = set;
+            cachedDisabledSource = source;
+        }
+        return cachedDisabled.contains(MATERIAL_CACHE.computeIfAbsent(block, SDConfig::materialOf));
+    }
+
+    /** Extracts the material from IDs like "stone_bricks_sword_display_rack". */
+    private static String materialOf(Block block) {
+        String path = BuiltInRegistries.BLOCK.getKey(block).getPath();
+        for (String suffix : DISPLAY_SUFFIXES) {
+            int i = path.indexOf(suffix);
+            if (i > 0) return path.substring(0, i);
+        }
+        return path;
+    }
+
+    private static boolean isTypeEnabled(Block block) {
         if (block instanceof RackWallBlock) return RACK_ENABLED.get() && RACK_WALL.get();
         if (block instanceof RackCaseBlock) return RACK_ENABLED.get() && RACK_CASE.get();
         if (block instanceof RackDisplayBlock) return RACK_ENABLED.get() && RACK_DISPLAY.get();

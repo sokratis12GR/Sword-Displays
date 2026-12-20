@@ -1,7 +1,17 @@
-# In-Game Config Screen & Family Toggles!
+# Deeper Configuration!
 
-Added an in-game configuration screen (accessible from the Mods list) for editing settings without leaving the game.
+The config screen now has three sections: **Client**, **World**, and **Common**, with a tooltip for every option.
 
-Added a master "enabled" toggle for each display family (Original, Plaques, Racks) that overrides its individual display/case/wall options, making it quicker to disable a whole group at once.
+### Client Settings (apply instantly)
+**Weapon Size** - Resize displayed weapons separately for floor displays and cases, wall displays, plaque wall displays, and racks.
+**Weapon Height** - Move displayed weapons up or down, pixel by pixel.
+**Idle Animation** - Optional slow spin and gentle bobbing for single-weapon displays.
+**Performance** - Set the render distance and toggle off-screen rendering.
 
-Requires TheDragonLib 1.2.0 or newer.
+### World Settings (per world, synced to players)
+**Accepted Items** - Choose which items can be displayed: swords, axes, tridents, maces, other weapons, or any item at all. Add your own allowed and denied item IDs.
+**Ownership** - Turn off owner-only interaction, or let operators manage anyone's displays.
+**Comparator Output** - Turn the durability-based comparator signal on or off.
+
+### Common Settings
+**Disabled Materials** - Disable specific materials (e.g. dirt or white_wool) across every display family.
