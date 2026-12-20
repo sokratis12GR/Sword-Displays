@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -108,7 +109,7 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile, T
                 pose.mulPose(Axis.YP.rotationDegrees(state.rackHorizontal[i] * 45.0F));
                 pose.mulPose(Axis.ZP.rotationDegrees(-state.rackTilt[i] * 45.0F));
                 PoseStackHelper.rotateItem(pose, 180.0F, 180.0F, -45.0F);
-                state.rackSwords[i].submit(pose, collector, state.lightCoords, 0, 0);
+                state.rackSwords[i].submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
                 pose.popPose();
             }
             pose.popPose();
@@ -143,7 +144,7 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile, T
         pose.mulPose(Axis.YP.rotationDegrees(state.horizontalRotation * 45.0F));
         applyFacingRotation(pose, state.facing, state.reverse);
         pose.mulPose(Axis.ZP.rotationDegrees(-state.tiltRotation * 45.0F));
-        state.sword.submit(pose, collector, state.lightCoords, 0, 0);
+        state.sword.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
     }
 

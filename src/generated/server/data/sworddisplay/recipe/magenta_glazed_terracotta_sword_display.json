@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "sworddisplay:display_glazed_terracotta",
   "key": {
     "C": "#minecraft:slabs",

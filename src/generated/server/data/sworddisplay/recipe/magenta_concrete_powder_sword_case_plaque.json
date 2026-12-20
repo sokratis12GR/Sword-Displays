@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "sworddisplay:plaque_case_concrete_powder",
   "key": {
     "A": "minecraft:leather",

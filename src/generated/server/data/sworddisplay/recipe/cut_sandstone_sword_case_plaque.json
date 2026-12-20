@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "sworddisplay:plaque_case_sandstone_and_quartz",
   "key": {
     "A": "minecraft:leather",

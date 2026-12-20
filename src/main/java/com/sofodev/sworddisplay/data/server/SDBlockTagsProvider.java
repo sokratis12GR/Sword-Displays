@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
@@ -30,9 +31,9 @@ public final class SDBlockTagsProvider extends BlockTagsProvider {
         var pickaxe = tag(BlockTags.MINEABLE_WITH_PICKAXE);
 
         for (ModBlocks.BlockRegistryEntry entry : ModBlocks.REGISTRY_LIST) {
-            Block display = entry.blocks().displayBlock().get();
-            Block swordCase = entry.blocks().caseBlock().get();
-            Block wallDisplay = entry.blocks().wallDisplay().get();
+            ResourceKey<Block> display = entry.blocks().displayBlock().getKey();
+            ResourceKey<Block> swordCase = entry.blocks().caseBlock().getKey();
+            ResourceKey<Block> wallDisplay = entry.blocks().wallDisplay().getKey();
 
             displays.add(display, swordCase, wallDisplay);
             if (entry.isWooden()) {
@@ -43,9 +44,9 @@ public final class SDBlockTagsProvider extends BlockTagsProvider {
         }
 
         for (ModBlocks.StyledBlockEntry entry : ModBlocks.STYLED_ENTRIES) {
-            Block display = entry.blocks().displayBlock().get();
-            Block swordCase = entry.blocks().caseBlock().get();
-            Block wallDisplay = entry.blocks().wallDisplay().get();
+            ResourceKey<Block> display = entry.blocks().displayBlock().getKey();
+            ResourceKey<Block> swordCase = entry.blocks().caseBlock().getKey();
+            ResourceKey<Block> wallDisplay = entry.blocks().wallDisplay().getKey();
             displays.add(display, swordCase, wallDisplay);
             if (entry.isWooden()) axe.add(display, swordCase, wallDisplay);
             else pickaxe.add(display, swordCase, wallDisplay);

@@ -34,7 +34,7 @@ repositories {
 }
 
 dependencies {
-    implementation "curse.maven:thedragonlib-248055:9581448"
+    implementation "curse.maven:thedragonlib-248055:9947954"
 }
 
 sourceSets.main.resources {

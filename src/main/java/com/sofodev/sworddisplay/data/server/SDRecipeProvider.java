@@ -6,7 +6,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
@@ -26,9 +26,9 @@ public final class SDRecipeProvider extends RecipeProvider {
 
             String family = getMaterialFamily(entry);
 
-            shaped(RecipeCategory.MISC, display).define('M', material).define('C', ItemTags.SLABS).pattern(" M ").pattern("MCM").group("sworddisplay:display_" + family).unlockedBy("has_material", has(material)).save(output);
+            shaped(RecipeCategory.MISC, display).define('M', material).define('C', BlockItemTags.SLABS.item()).pattern(" M ").pattern("MCM").group("sworddisplay:display_" + family).unlockedBy("has_material", has(material)).save(output);
 
-            shaped(RecipeCategory.MISC, swordCase).define('M', material).define('C', ItemTags.SLABS).define('G', Items.GLASS_PANE).pattern("GGG").pattern("GMG").pattern("MCM").group("sworddisplay:case_" + family).unlockedBy("has_material", has(material)).save(output);
+            shaped(RecipeCategory.MISC, swordCase).define('M', material).define('C', BlockItemTags.SLABS.item()).define('G', Items.GLASS_PANE).pattern("GGG").pattern("GMG").pattern("MCM").group("sworddisplay:case_" + family).unlockedBy("has_material", has(material)).save(output);
 
             if (!entry.key().equals("slime_block")) shaped(RecipeCategory.MISC, wallDisplay).define('M', material).define('G', Items.GLASS_PANE).pattern(" G ").pattern("GMG").pattern(" G ").group("sworddisplay:wall_display_" + family).unlockedBy("has_material", has(material)).save(output);
         }

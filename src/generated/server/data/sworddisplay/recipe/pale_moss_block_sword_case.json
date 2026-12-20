@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "sworddisplay:case_ocean_and_underground",
   "key": {
     "C": "#minecraft:slabs",

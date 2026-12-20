@@ -1,6 +1,7 @@
 package com.sofodev.sworddisplay.registry;
 
 import com.sofodev.sworddisplay.blocks.*;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -35,7 +36,7 @@ public class ModBlocks {
     static {
         BLOCK_AND_ITEM_MAP.put("gold", new BlockAndItemEntry(Blocks.GOLD_BLOCK, Items.GOLD_INGOT));
         BLOCK_AND_ITEM_MAP.put("iron", new BlockAndItemEntry(Blocks.IRON_BLOCK, Items.IRON_INGOT));
-        BLOCK_AND_ITEM_MAP.put("copper", new BlockAndItemEntry(Blocks.COPPER_BLOCK, Items.COPPER_INGOT));
+        BLOCK_AND_ITEM_MAP.put("copper", new BlockAndItemEntry(Blocks.COPPER_BLOCK.weathering().unaffected(), Items.COPPER_INGOT));
         BLOCK_AND_ITEM_MAP.put("diamond", new BlockAndItemEntry(Blocks.DIAMOND_BLOCK, Items.DIAMOND));
         BLOCK_AND_ITEM_MAP.put("emerald", new BlockAndItemEntry(Blocks.EMERALD_BLOCK, Items.EMERALD));
         BLOCK_AND_ITEM_MAP.put("amethyst", new BlockAndItemEntry(Blocks.AMETHYST_BLOCK, Items.AMETHYST_SHARD));
@@ -152,17 +153,17 @@ public class ModBlocks {
         BLOCK_AND_ITEM_MAP.put("nether_quartz_ore", new BlockAndItemEntry(Blocks.NETHER_QUARTZ_ORE, Items.NETHER_QUARTZ_ORE));
 
         // Copper variants (11)
-        BLOCK_AND_ITEM_MAP.put("exposed_copper", new BlockAndItemEntry(Blocks.EXPOSED_COPPER, Items.EXPOSED_COPPER));
-        BLOCK_AND_ITEM_MAP.put("weathered_copper", new BlockAndItemEntry(Blocks.WEATHERED_COPPER, Items.WEATHERED_COPPER));
-        BLOCK_AND_ITEM_MAP.put("oxidized_copper", new BlockAndItemEntry(Blocks.OXIDIZED_COPPER, Items.OXIDIZED_COPPER));
-        BLOCK_AND_ITEM_MAP.put("cut_copper", new BlockAndItemEntry(Blocks.CUT_COPPER, Items.CUT_COPPER));
-        BLOCK_AND_ITEM_MAP.put("exposed_cut_copper", new BlockAndItemEntry(Blocks.EXPOSED_CUT_COPPER, Items.EXPOSED_CUT_COPPER));
-        BLOCK_AND_ITEM_MAP.put("weathered_cut_copper", new BlockAndItemEntry(Blocks.WEATHERED_CUT_COPPER, Items.WEATHERED_CUT_COPPER));
-        BLOCK_AND_ITEM_MAP.put("oxidized_cut_copper", new BlockAndItemEntry(Blocks.OXIDIZED_CUT_COPPER, Items.OXIDIZED_CUT_COPPER));
-        BLOCK_AND_ITEM_MAP.put("chiseled_copper", new BlockAndItemEntry(Blocks.CHISELED_COPPER, Items.CHISELED_COPPER));
-        BLOCK_AND_ITEM_MAP.put("exposed_chiseled_copper", new BlockAndItemEntry(Blocks.EXPOSED_CHISELED_COPPER, Items.EXPOSED_CHISELED_COPPER));
-        BLOCK_AND_ITEM_MAP.put("weathered_chiseled_copper", new BlockAndItemEntry(Blocks.WEATHERED_CHISELED_COPPER, Items.WEATHERED_CHISELED_COPPER));
-        BLOCK_AND_ITEM_MAP.put("oxidized_chiseled_copper", new BlockAndItemEntry(Blocks.OXIDIZED_CHISELED_COPPER, Items.OXIDIZED_CHISELED_COPPER));
+        BLOCK_AND_ITEM_MAP.put("exposed_copper", new BlockAndItemEntry(Blocks.COPPER_BLOCK.weathering().exposed(), Items.COPPER_BLOCK.weathering().exposed()));
+        BLOCK_AND_ITEM_MAP.put("weathered_copper", new BlockAndItemEntry(Blocks.COPPER_BLOCK.weathering().weathered(), Items.COPPER_BLOCK.weathering().weathered()));
+        BLOCK_AND_ITEM_MAP.put("oxidized_copper", new BlockAndItemEntry(Blocks.COPPER_BLOCK.weathering().oxidized(), Items.COPPER_BLOCK.weathering().oxidized()));
+        BLOCK_AND_ITEM_MAP.put("cut_copper", new BlockAndItemEntry(Blocks.CUT_COPPER.weathering().unaffected(), Items.CUT_COPPER.weathering().unaffected()));
+        BLOCK_AND_ITEM_MAP.put("exposed_cut_copper", new BlockAndItemEntry(Blocks.CUT_COPPER.weathering().exposed(), Items.CUT_COPPER.weathering().exposed()));
+        BLOCK_AND_ITEM_MAP.put("weathered_cut_copper", new BlockAndItemEntry(Blocks.CUT_COPPER.weathering().weathered(), Items.CUT_COPPER.weathering().weathered()));
+        BLOCK_AND_ITEM_MAP.put("oxidized_cut_copper", new BlockAndItemEntry(Blocks.CUT_COPPER.weathering().oxidized(), Items.CUT_COPPER.weathering().oxidized()));
+        BLOCK_AND_ITEM_MAP.put("chiseled_copper", new BlockAndItemEntry(Blocks.CHISELED_COPPER.weathering().unaffected(), Items.CHISELED_COPPER.weathering().unaffected()));
+        BLOCK_AND_ITEM_MAP.put("exposed_chiseled_copper", new BlockAndItemEntry(Blocks.CHISELED_COPPER.weathering().exposed(), Items.CHISELED_COPPER.weathering().exposed()));
+        BLOCK_AND_ITEM_MAP.put("weathered_chiseled_copper", new BlockAndItemEntry(Blocks.CHISELED_COPPER.weathering().weathered(), Items.CHISELED_COPPER.weathering().weathered()));
+        BLOCK_AND_ITEM_MAP.put("oxidized_chiseled_copper", new BlockAndItemEntry(Blocks.CHISELED_COPPER.weathering().oxidized(), Items.CHISELED_COPPER.weathering().oxidized()));
 
         // Nether and End (16)
         BLOCK_AND_ITEM_MAP.put("netherrack", new BlockAndItemEntry(Blocks.NETHERRACK, Items.NETHERRACK));
@@ -205,112 +206,25 @@ public class ModBlocks {
         BLOCK_AND_ITEM_MAP.put("resin_block", new BlockAndItemEntry(Blocks.RESIN_BLOCK, Items.RESIN_BLOCK));
 
         // Wool (16)
-        BLOCK_AND_ITEM_MAP.put("white_wool", new BlockAndItemEntry(Blocks.WHITE_WOOL, Items.WHITE_WOOL));
-        BLOCK_AND_ITEM_MAP.put("orange_wool", new BlockAndItemEntry(Blocks.ORANGE_WOOL, Items.ORANGE_WOOL));
-        BLOCK_AND_ITEM_MAP.put("magenta_wool", new BlockAndItemEntry(Blocks.MAGENTA_WOOL, Items.MAGENTA_WOOL));
-        BLOCK_AND_ITEM_MAP.put("light_blue_wool", new BlockAndItemEntry(Blocks.LIGHT_BLUE_WOOL, Items.LIGHT_BLUE_WOOL));
-        BLOCK_AND_ITEM_MAP.put("yellow_wool", new BlockAndItemEntry(Blocks.YELLOW_WOOL, Items.YELLOW_WOOL));
-        BLOCK_AND_ITEM_MAP.put("lime_wool", new BlockAndItemEntry(Blocks.LIME_WOOL, Items.LIME_WOOL));
-        BLOCK_AND_ITEM_MAP.put("pink_wool", new BlockAndItemEntry(Blocks.PINK_WOOL, Items.PINK_WOOL));
-        BLOCK_AND_ITEM_MAP.put("gray_wool", new BlockAndItemEntry(Blocks.GRAY_WOOL, Items.GRAY_WOOL));
-        BLOCK_AND_ITEM_MAP.put("light_gray_wool", new BlockAndItemEntry(Blocks.LIGHT_GRAY_WOOL, Items.LIGHT_GRAY_WOOL));
-        BLOCK_AND_ITEM_MAP.put("cyan_wool", new BlockAndItemEntry(Blocks.CYAN_WOOL, Items.CYAN_WOOL));
-        BLOCK_AND_ITEM_MAP.put("purple_wool", new BlockAndItemEntry(Blocks.PURPLE_WOOL, Items.PURPLE_WOOL));
-        BLOCK_AND_ITEM_MAP.put("blue_wool", new BlockAndItemEntry(Blocks.BLUE_WOOL, Items.BLUE_WOOL));
-        BLOCK_AND_ITEM_MAP.put("brown_wool", new BlockAndItemEntry(Blocks.BROWN_WOOL, Items.BROWN_WOOL));
-        BLOCK_AND_ITEM_MAP.put("green_wool", new BlockAndItemEntry(Blocks.GREEN_WOOL, Items.GREEN_WOOL));
-        BLOCK_AND_ITEM_MAP.put("red_wool", new BlockAndItemEntry(Blocks.RED_WOOL, Items.RED_WOOL));
-        BLOCK_AND_ITEM_MAP.put("black_wool", new BlockAndItemEntry(Blocks.BLACK_WOOL, Items.BLACK_WOOL));
+        // Colored families (wool, terracotta, concrete, concrete powder, stained glass, glazed terracotta)
+        for (DyeColor color : DyeColor.values()) {
+            BLOCK_AND_ITEM_MAP.put(color.getName() + "_wool", new BlockAndItemEntry(Blocks.WOOL.pick(color), Items.WOOL.pick(color)));
+            BLOCK_AND_ITEM_MAP.put(color.getName() + "_terracotta", new BlockAndItemEntry(Blocks.DYED_TERRACOTTA.pick(color), Items.DYED_TERRACOTTA.pick(color)));
+            BLOCK_AND_ITEM_MAP.put(color.getName() + "_concrete", new BlockAndItemEntry(Blocks.CONCRETE.pick(color), Items.CONCRETE.pick(color)));
+            BLOCK_AND_ITEM_MAP.put(color.getName() + "_concrete_powder", new BlockAndItemEntry(Blocks.CONCRETE_POWDER.pick(color), Items.CONCRETE_POWDER.pick(color)));
+            BLOCK_AND_ITEM_MAP.put(color.getName() + "_stained_glass", new BlockAndItemEntry(Blocks.STAINED_GLASS.pick(color), Items.STAINED_GLASS.pick(color)));
+            BLOCK_AND_ITEM_MAP.put(color.getName() + "_glazed_terracotta", new BlockAndItemEntry(Blocks.GLAZED_TERRACOTTA.pick(color), Items.GLAZED_TERRACOTTA.pick(color)));
+        }
 
         // Terracotta (16)
-        BLOCK_AND_ITEM_MAP.put("white_terracotta", new BlockAndItemEntry(Blocks.WHITE_TERRACOTTA, Items.WHITE_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("orange_terracotta", new BlockAndItemEntry(Blocks.ORANGE_TERRACOTTA, Items.ORANGE_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("magenta_terracotta", new BlockAndItemEntry(Blocks.MAGENTA_TERRACOTTA, Items.MAGENTA_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("light_blue_terracotta", new BlockAndItemEntry(Blocks.LIGHT_BLUE_TERRACOTTA, Items.LIGHT_BLUE_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("yellow_terracotta", new BlockAndItemEntry(Blocks.YELLOW_TERRACOTTA, Items.YELLOW_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("lime_terracotta", new BlockAndItemEntry(Blocks.LIME_TERRACOTTA, Items.LIME_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("pink_terracotta", new BlockAndItemEntry(Blocks.PINK_TERRACOTTA, Items.PINK_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("gray_terracotta", new BlockAndItemEntry(Blocks.GRAY_TERRACOTTA, Items.GRAY_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("light_gray_terracotta", new BlockAndItemEntry(Blocks.LIGHT_GRAY_TERRACOTTA, Items.LIGHT_GRAY_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("cyan_terracotta", new BlockAndItemEntry(Blocks.CYAN_TERRACOTTA, Items.CYAN_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("purple_terracotta", new BlockAndItemEntry(Blocks.PURPLE_TERRACOTTA, Items.PURPLE_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("blue_terracotta", new BlockAndItemEntry(Blocks.BLUE_TERRACOTTA, Items.BLUE_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("brown_terracotta", new BlockAndItemEntry(Blocks.BROWN_TERRACOTTA, Items.BROWN_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("green_terracotta", new BlockAndItemEntry(Blocks.GREEN_TERRACOTTA, Items.GREEN_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("red_terracotta", new BlockAndItemEntry(Blocks.RED_TERRACOTTA, Items.RED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("black_terracotta", new BlockAndItemEntry(Blocks.BLACK_TERRACOTTA, Items.BLACK_TERRACOTTA));
 
         // Concrete (16)
-        BLOCK_AND_ITEM_MAP.put("white_concrete", new BlockAndItemEntry(Blocks.WHITE_CONCRETE, Items.WHITE_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("orange_concrete", new BlockAndItemEntry(Blocks.ORANGE_CONCRETE, Items.ORANGE_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("magenta_concrete", new BlockAndItemEntry(Blocks.MAGENTA_CONCRETE, Items.MAGENTA_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("light_blue_concrete", new BlockAndItemEntry(Blocks.LIGHT_BLUE_CONCRETE, Items.LIGHT_BLUE_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("yellow_concrete", new BlockAndItemEntry(Blocks.YELLOW_CONCRETE, Items.YELLOW_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("lime_concrete", new BlockAndItemEntry(Blocks.LIME_CONCRETE, Items.LIME_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("pink_concrete", new BlockAndItemEntry(Blocks.PINK_CONCRETE, Items.PINK_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("gray_concrete", new BlockAndItemEntry(Blocks.GRAY_CONCRETE, Items.GRAY_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("light_gray_concrete", new BlockAndItemEntry(Blocks.LIGHT_GRAY_CONCRETE, Items.LIGHT_GRAY_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("cyan_concrete", new BlockAndItemEntry(Blocks.CYAN_CONCRETE, Items.CYAN_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("purple_concrete", new BlockAndItemEntry(Blocks.PURPLE_CONCRETE, Items.PURPLE_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("blue_concrete", new BlockAndItemEntry(Blocks.BLUE_CONCRETE, Items.BLUE_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("brown_concrete", new BlockAndItemEntry(Blocks.BROWN_CONCRETE, Items.BROWN_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("green_concrete", new BlockAndItemEntry(Blocks.GREEN_CONCRETE, Items.GREEN_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("red_concrete", new BlockAndItemEntry(Blocks.RED_CONCRETE, Items.RED_CONCRETE));
-        BLOCK_AND_ITEM_MAP.put("black_concrete", new BlockAndItemEntry(Blocks.BLACK_CONCRETE, Items.BLACK_CONCRETE));
 
         // Concrete powder (16)
-        BLOCK_AND_ITEM_MAP.put("white_concrete_powder", new BlockAndItemEntry(Blocks.WHITE_CONCRETE_POWDER, Items.WHITE_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("orange_concrete_powder", new BlockAndItemEntry(Blocks.ORANGE_CONCRETE_POWDER, Items.ORANGE_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("magenta_concrete_powder", new BlockAndItemEntry(Blocks.MAGENTA_CONCRETE_POWDER, Items.MAGENTA_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("light_blue_concrete_powder", new BlockAndItemEntry(Blocks.LIGHT_BLUE_CONCRETE_POWDER, Items.LIGHT_BLUE_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("yellow_concrete_powder", new BlockAndItemEntry(Blocks.YELLOW_CONCRETE_POWDER, Items.YELLOW_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("lime_concrete_powder", new BlockAndItemEntry(Blocks.LIME_CONCRETE_POWDER, Items.LIME_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("pink_concrete_powder", new BlockAndItemEntry(Blocks.PINK_CONCRETE_POWDER, Items.PINK_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("gray_concrete_powder", new BlockAndItemEntry(Blocks.GRAY_CONCRETE_POWDER, Items.GRAY_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("light_gray_concrete_powder", new BlockAndItemEntry(Blocks.LIGHT_GRAY_CONCRETE_POWDER, Items.LIGHT_GRAY_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("cyan_concrete_powder", new BlockAndItemEntry(Blocks.CYAN_CONCRETE_POWDER, Items.CYAN_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("purple_concrete_powder", new BlockAndItemEntry(Blocks.PURPLE_CONCRETE_POWDER, Items.PURPLE_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("blue_concrete_powder", new BlockAndItemEntry(Blocks.BLUE_CONCRETE_POWDER, Items.BLUE_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("brown_concrete_powder", new BlockAndItemEntry(Blocks.BROWN_CONCRETE_POWDER, Items.BROWN_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("green_concrete_powder", new BlockAndItemEntry(Blocks.GREEN_CONCRETE_POWDER, Items.GREEN_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("red_concrete_powder", new BlockAndItemEntry(Blocks.RED_CONCRETE_POWDER, Items.RED_CONCRETE_POWDER));
-        BLOCK_AND_ITEM_MAP.put("black_concrete_powder", new BlockAndItemEntry(Blocks.BLACK_CONCRETE_POWDER, Items.BLACK_CONCRETE_POWDER));
 
         // Stained glass (16)
-        BLOCK_AND_ITEM_MAP.put("white_stained_glass", new BlockAndItemEntry(Blocks.WHITE_STAINED_GLASS, Items.WHITE_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("orange_stained_glass", new BlockAndItemEntry(Blocks.ORANGE_STAINED_GLASS, Items.ORANGE_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("magenta_stained_glass", new BlockAndItemEntry(Blocks.MAGENTA_STAINED_GLASS, Items.MAGENTA_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("light_blue_stained_glass", new BlockAndItemEntry(Blocks.LIGHT_BLUE_STAINED_GLASS, Items.LIGHT_BLUE_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("yellow_stained_glass", new BlockAndItemEntry(Blocks.YELLOW_STAINED_GLASS, Items.YELLOW_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("lime_stained_glass", new BlockAndItemEntry(Blocks.LIME_STAINED_GLASS, Items.LIME_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("pink_stained_glass", new BlockAndItemEntry(Blocks.PINK_STAINED_GLASS, Items.PINK_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("gray_stained_glass", new BlockAndItemEntry(Blocks.GRAY_STAINED_GLASS, Items.GRAY_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("light_gray_stained_glass", new BlockAndItemEntry(Blocks.LIGHT_GRAY_STAINED_GLASS, Items.LIGHT_GRAY_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("cyan_stained_glass", new BlockAndItemEntry(Blocks.CYAN_STAINED_GLASS, Items.CYAN_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("purple_stained_glass", new BlockAndItemEntry(Blocks.PURPLE_STAINED_GLASS, Items.PURPLE_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("blue_stained_glass", new BlockAndItemEntry(Blocks.BLUE_STAINED_GLASS, Items.BLUE_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("brown_stained_glass", new BlockAndItemEntry(Blocks.BROWN_STAINED_GLASS, Items.BROWN_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("green_stained_glass", new BlockAndItemEntry(Blocks.GREEN_STAINED_GLASS, Items.GREEN_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("red_stained_glass", new BlockAndItemEntry(Blocks.RED_STAINED_GLASS, Items.RED_STAINED_GLASS));
-        BLOCK_AND_ITEM_MAP.put("black_stained_glass", new BlockAndItemEntry(Blocks.BLACK_STAINED_GLASS, Items.BLACK_STAINED_GLASS));
 
         // Glazed terracotta (16)
-        BLOCK_AND_ITEM_MAP.put("white_glazed_terracotta", new BlockAndItemEntry(Blocks.WHITE_GLAZED_TERRACOTTA, Items.WHITE_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("orange_glazed_terracotta", new BlockAndItemEntry(Blocks.ORANGE_GLAZED_TERRACOTTA, Items.ORANGE_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("magenta_glazed_terracotta", new BlockAndItemEntry(Blocks.MAGENTA_GLAZED_TERRACOTTA, Items.MAGENTA_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("light_blue_glazed_terracotta", new BlockAndItemEntry(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA, Items.LIGHT_BLUE_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("yellow_glazed_terracotta", new BlockAndItemEntry(Blocks.YELLOW_GLAZED_TERRACOTTA, Items.YELLOW_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("lime_glazed_terracotta", new BlockAndItemEntry(Blocks.LIME_GLAZED_TERRACOTTA, Items.LIME_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("pink_glazed_terracotta", new BlockAndItemEntry(Blocks.PINK_GLAZED_TERRACOTTA, Items.PINK_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("gray_glazed_terracotta", new BlockAndItemEntry(Blocks.GRAY_GLAZED_TERRACOTTA, Items.GRAY_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("light_gray_glazed_terracotta", new BlockAndItemEntry(Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA, Items.LIGHT_GRAY_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("cyan_glazed_terracotta", new BlockAndItemEntry(Blocks.CYAN_GLAZED_TERRACOTTA, Items.CYAN_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("purple_glazed_terracotta", new BlockAndItemEntry(Blocks.PURPLE_GLAZED_TERRACOTTA, Items.PURPLE_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("blue_glazed_terracotta", new BlockAndItemEntry(Blocks.BLUE_GLAZED_TERRACOTTA, Items.BLUE_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("brown_glazed_terracotta", new BlockAndItemEntry(Blocks.BROWN_GLAZED_TERRACOTTA, Items.BROWN_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("green_glazed_terracotta", new BlockAndItemEntry(Blocks.GREEN_GLAZED_TERRACOTTA, Items.GREEN_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("red_glazed_terracotta", new BlockAndItemEntry(Blocks.RED_GLAZED_TERRACOTTA, Items.RED_GLAZED_TERRACOTTA));
-        BLOCK_AND_ITEM_MAP.put("black_glazed_terracotta", new BlockAndItemEntry(Blocks.BLACK_GLAZED_TERRACOTTA, Items.BLACK_GLAZED_TERRACOTTA));
     }
 
 

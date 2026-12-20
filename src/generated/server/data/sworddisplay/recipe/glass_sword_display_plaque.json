@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "sworddisplay:plaque_display_glass_and_lighting",
   "key": {
     "A": "minecraft:leather",

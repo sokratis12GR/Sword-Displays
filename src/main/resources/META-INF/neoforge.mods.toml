@@ -8,8 +8,9 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/sword-displays"
-updateJSONURL = "https://sokratis.space/sworddisplay/26.1-neo/update.json" #optional
-logoFile="sword_displays.png"
+updateJSONURL = "https://sokratis.space/sworddisplay/26.2-neo/update.json" #optional
+iconFile="sword_displays.png"
+bannerFile="sword_displays.png"
 authors="${mod_authors}"
 description='''${mod_description}'''
 
@@ -30,6 +31,6 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="thedragonlib"
 type="required"
-versionRange="[1.5.0,)"
+versionRange="[1.2.0,)"
 ordering="AFTER"
 side="BOTH"

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "sworddisplay:case_wool",
   "key": {
     "C": "#minecraft:slabs",
