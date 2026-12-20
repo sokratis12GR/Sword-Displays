@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    implementation "curse.maven:thedragonlib-248055:9533057"
+    implementation "curse.maven:thedragonlib-248055:9568258"
 }
 
 neoForge {

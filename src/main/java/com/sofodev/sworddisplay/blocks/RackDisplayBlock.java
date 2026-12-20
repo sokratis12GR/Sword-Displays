@@ -2,7 +2,7 @@ package com.sofodev.sworddisplay.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.ItemTags;
+import com.sofodev.sworddisplay.config.SDServerConfig;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -54,7 +54,7 @@ public class RackDisplayBlock extends SwordDisplayBlock {
         if (!(world.getBlockEntity(pos) instanceof SwordDisplayTile tile)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (world.isClientSide()) return ItemInteractionResult.SUCCESS;
         int index = slot(state, pos, hit);
-        boolean owner = tile.getOwner() != null && tile.getOwner().equals(player.getUUID());
+        boolean owner = SDServerConfig.canModify(tile, player);
         if (player.isShiftKeyDown() && stack.isEmpty()) {
             if (owner && !tile.getWeapon(index).isEmpty()) {
                 player.drop(tile.getWeapon(index).copy(), false);
@@ -62,10 +62,10 @@ public class RackDisplayBlock extends SwordDisplayBlock {
             }
             return ItemInteractionResult.SUCCESS;
         }
-        boolean weapon = stack.is(SWORDS) || stack.is(ItemTags.SWORDS) || stack.is(ItemTags.WEAPON_ENCHANTABLE) || stack.is(ItemTags.AXES);
+        boolean weapon = SDServerConfig.canDisplay(stack);
         if (weapon && tile.getWeapon(index).isEmpty() && (tile.getOwner() == null || owner)) {
             tile.setWeapon(index, stack.copyWithCount(1));
-            tile.setOwner(player.getUUID());
+            if (tile.getOwner() == null) tile.setOwner(player.getUUID());
             stack.shrink(1);
             return ItemInteractionResult.SUCCESS;
         }

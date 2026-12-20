@@ -1,6 +1,7 @@
 package com.sofodev.sworddisplay.network;
 
 import com.sofodev.sworddisplay.blocks.SwordDisplayTile;
+import com.sofodev.sworddisplay.config.SDServerConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -30,7 +31,7 @@ public record HorizontalRotatePayload(BlockPos pos, int slot) implements CustomP
             if (!(context.player() instanceof ServerPlayer player)) return;
             if (player.distanceToSqr(message.pos().getX() + .5, message.pos().getY() + .5, message.pos().getZ() + .5) > 36.0) return;
             if (!(player.level().getBlockEntity(message.pos()) instanceof SwordDisplayTile tile)) return;
-            if ((tile.getWeapon(0).isEmpty() && tile.getWeapon(1).isEmpty() && tile.getWeapon(2).isEmpty()) || !player.getUUID().equals(tile.getOwner())) return;
+            if ((tile.getWeapon(0).isEmpty() && tile.getWeapon(1).isEmpty() && tile.getWeapon(2).isEmpty()) || !SDServerConfig.canModify(tile, player)) return;
             if (tile.isRack()) {
                 if (message.slot() < 0 || message.slot() > 2 || tile.getWeapon(message.slot()).isEmpty()) return;
                 tile.markHorizontalClick(player.getUUID());

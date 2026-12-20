@@ -7,7 +7,9 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
 import com.sofodev.sworddisplay.client.ClientConfigScreen;
+import com.sofodev.sworddisplay.config.SDClientConfig;
 import com.sofodev.sworddisplay.config.SDConfig;
+import com.sofodev.sworddisplay.config.SDServerConfig;
 import net.neoforged.fml.common.Mod;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -25,6 +27,8 @@ public class SwordDisplay {
 
     public SwordDisplay(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.COMMON, SDConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, SDServerConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, SDClientConfig.SPEC);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientConfigScreen.register(modContainer);
         }

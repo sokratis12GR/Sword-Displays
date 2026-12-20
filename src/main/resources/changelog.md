@@ -1,27 +1,17 @@
-### Added New Weapon Plaques & Weapon Racks!
+# Deeper Configuration!
 
-Introducing two brand-new display styles, bringing more ways to showcase your favorite swords and weapons!
+The config screen (Mods list > Sword Displays > Config) now has three sections: **Client**, **World**, and **Common**, with a tooltip for every option.
 
-**Weapon Plaques** — Decorative displays with a classic Minecraft-inspired design, perfect for showcasing individual weapons.
+### Client Settings (apply instantly)
+**Weapon Size** - Resize displayed weapons separately for floor displays and cases, wall displays, plaque wall displays, and racks.
+**Weapon Height** - Move displayed weapons up or down, pixel by pixel.
+**Idle Animation** - Optional slow spin and gentle bobbing for single-weapon displays.
+**Performance** - Set the render distance and toggle off-screen rendering.
 
-**Weapon Racks** — Multi-weapon displays capable of holding up to **3 swords or weapons** simultaneously.
+### World Settings (per world, synced to players)
+**Accepted Items** - Choose which items can be displayed: swords, axes, tridents, maces, other weapons, or any item at all. Add your own allowed and denied item IDs.
+**Ownership** - Turn off owner-only interaction, or let operators manage anyone's displays.
+**Comparator Output** - Turn the durability-based comparator signal on or off.
 
-**New Display Variants** — Both styles are available as Sword Displays, Sword Cases, and Wall Displays.
-
-**Independent Weapon Rotation** — Rotate each weapon individually in 45° increments, including horizontal rotation.
-
-**Improved Weapon Placement** — Weapons are positioned to fit their displays, with model-matched hitboxes for better interaction.
-
-**Separate Creative Tabs** — Original Sword Displays, Weapon Plaques, and Weapon Racks each have their own creative inventory tab.
-
-**Expanded Material Support** — Plaques and Racks support the same wide variety of materials as the original Sword Displays.
-
-Every supported material can now be used to craft **Weapon Plaques and Weapon Racks**, offering even more ways to customize and organize your weapon collection!
-
-# In-Game Config Screen & Family Toggles!
-
-Added an in-game configuration screen (accessible from the Mods list) for editing settings without leaving the game.
-
-Added a master "enabled" toggle for each display family (Original, Plaques, Racks) that overrides its individual display/case/wall options, making it quicker to disable a whole group at once.
-
-Requires TheDragonLib 1.2.1 or newer.
+### Common Settings
+**Disabled Materials** - Disable specific materials (e.g. dirt or white_wool) across every display family.

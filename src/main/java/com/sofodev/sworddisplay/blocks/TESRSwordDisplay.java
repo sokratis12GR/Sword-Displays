@@ -2,6 +2,7 @@ package com.sofodev.sworddisplay.blocks;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.sofodev.sworddisplay.config.SDClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -37,24 +38,31 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile> {
         boolean isPlaqueWall = tile.getBlockState().getBlock() instanceof PlaqueWallBlock;
         Direction facing = tile.getBlockState().getValue(SwordDisplayBlock.FACING);
 
-        var fullSize = new Vec3(1F, 1F, 1F);
-        float wallScale = isPlaqueWall ? 0.66F : 0.33F;
+        double standardScale = SDClientConfig.get(SDClientConfig.STANDARD_SCALE, 1.0D);
+        var fullSize = new Vec3(standardScale, standardScale, standardScale);
+        double wallScale = isPlaqueWall
+                ? 0.66D * SDClientConfig.get(SDClientConfig.PLAQUE_WALL_SCALE, 1.0D)
+                : 0.33D * SDClientConfig.get(SDClientConfig.WALL_SCALE, 1.0D);
         var wallSize = new Vec3(wallScale, wallScale, wallScale);
-        var middleLocation = new Vec3(0.5F, 0.6F, 0.5F);
+        double standardY = 0.6D + SDClientConfig.get(SDClientConfig.STANDARD_Y_OFFSET, 0.0D) / 16.0D;
+        double wallY = 0.5D + SDClientConfig.get(SDClientConfig.WALL_Y_OFFSET, 0.0D) / 16.0D;
+        var middleLocation = new Vec3(0.5D, standardY, 0.5D);
 
         if (!isWallDisplay) translateAndScale(matrix, middleLocation, fullSize);
         else {
             switch (facing) {
-                case EAST -> translateAndScale(matrix, new Vec3(0.825F, 0.5F, 0.5F), wallSize);
-                case WEST -> translateAndScale(matrix, new Vec3(0.175F, 0.5F, 0.5F), wallSize);
-                case SOUTH -> translateAndScale(matrix, new Vec3(0.5F, 0.5F, 0.825F), wallSize);
-                case NORTH -> translateAndScale(matrix, new Vec3(0.5F, 0.5F, 0.175F), wallSize);
+                case EAST -> translateAndScale(matrix, new Vec3(0.825D, wallY, 0.5D), wallSize);
+                case WEST -> translateAndScale(matrix, new Vec3(0.175D, wallY, 0.5D), wallSize);
+                case SOUTH -> translateAndScale(matrix, new Vec3(0.5D, wallY, 0.825D), wallSize);
+                case NORTH -> translateAndScale(matrix, new Vec3(0.5D, wallY, 0.175D), wallSize);
             }
         }
 
         if (isReverse) {
             applyReverseTransform(matrix);
         }
+
+        applyIdleAnimation(tile, partialTicks, matrix);
 
         matrix.mulPose(Axis.YP.rotationDegrees(tile.getHorizontalRotation() * 45.0F));
         applyFacingRotation(matrix, facing, isReverse);
@@ -63,6 +71,18 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile> {
         renderer.renderStatic(stack, ItemDisplayContext.FIXED, combinedLight, combinedOverlay, matrix, buffer, tile.getLevel(), 1);
 
         matrix.popPose();
+    }
+
+    /** Optional client-side spin and bob for single-weapon displays. */
+    private void applyIdleAnimation(SwordDisplayTile tile, float partialTicks, PoseStack matrix) {
+        double spinSpeed = SDClientConfig.get(SDClientConfig.SPIN_SPEED, 0.0D);
+        boolean bob = SDClientConfig.get(SDClientConfig.BOB, false);
+        if ((spinSpeed <= 0.0D && !bob) || tile.getLevel() == null) return;
+        // Offset by position so neighbouring displays don't move in lockstep.
+        long seed = tile.getBlockPos().asLong();
+        double ticks = tile.getLevel().getGameTime() + partialTicks + (seed & 0xFF);
+        if (bob) matrix.translate(0.0D, Math.sin(ticks / 10.0D) * 0.03D, 0.0D);
+        if (spinSpeed > 0.0D) matrix.mulPose(Axis.YP.rotationDegrees((float) ((ticks / 20.0D * spinSpeed) % 360.0D)));
     }
 
     private void translateAndScale(PoseStack matrix, Vec3 location, Vec3 scale) {
@@ -116,7 +136,8 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile> {
         double mountZPixels = isWallDisplay ? (eastWest ? 3.25D : 13.75D)
                 : isCase ? (eastWest ? 3.25D : 12.75D)
                 : (eastWest ? 5.25D : 10.75D);
-        double mountYPixels = isWallDisplay ? 8.0D : 10.0D;
+        double mountYPixels = (isWallDisplay ? 8.0D : 10.0D) + SDClientConfig.get(SDClientConfig.RACK_Y_OFFSET, 0.0D);
+        float rackScale = (float) SDClientConfig.get(SDClientConfig.RACK_SCALE, 1.0D);
         double[] slotXPixels = eastWest ? EAST_WEST_SLOT_X_PX : NORTH_SOUTH_SLOT_X_PX;
 
         matrix.pushPose();
@@ -128,7 +149,7 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile> {
             if (weapon.isEmpty()) continue;
             matrix.pushPose();
             matrix.translate((slotXPixels[i] - 8.0D) / 16.0D, mountYPixels / 16.0D, (mountZPixels - 8.0D) / 16.0D);
-            matrix.scale(0.33F, 0.44F, 0.33F);
+            matrix.scale(0.33F * rackScale, 0.44F * rackScale, 0.33F * rackScale);
             matrix.mulPose(Axis.YP.rotationDegrees(tile.getRackHorizontalRotation(i) * 45.0F));
             matrix.mulPose(Axis.ZP.rotationDegrees(-tile.getRackTiltRotation(i) * 45.0F));
             rotateItem(matrix, 180.0F, 180.0F, -45.0F);
@@ -140,12 +161,12 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile> {
 
     @Override
     public boolean shouldRenderOffScreen(SwordDisplayTile p_112306_) {
-        return true;
+        return SDClientConfig.get(SDClientConfig.RENDER_OFF_SCREEN, true);
     }
 
     @Override
     public int getViewDistance() {
-        return 256;
+        return SDClientConfig.get(SDClientConfig.RENDER_DISTANCE, 256);
     }
 
 }

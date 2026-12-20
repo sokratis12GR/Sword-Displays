@@ -2,6 +2,7 @@ package com.sofodev.sworddisplay.blocks;
 
 import com.mojang.authlib.GameProfile;
 import com.sofodev.sworddisplay.config.SDConfig;
+import com.sofodev.sworddisplay.config.SDServerConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -85,7 +86,7 @@ public class SwordDisplayBlock extends Block implements EntityBlock {
         if (!world.isClientSide() && te instanceof SwordDisplayTile displayTile) {
             GameProfile profile = player.getGameProfile();
             UUID playerUUID = profile.getId();
-            boolean hasOwner = displayTile.getOwner() != null && playerUUID.equals(displayTile.getOwner());
+            boolean hasOwner = SDServerConfig.canModify(displayTile, player);
             if (hand != MAIN_HAND) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
             if (player.isShiftKeyDown() && stack.isEmpty()) {
@@ -97,8 +98,7 @@ public class SwordDisplayBlock extends Block implements EntityBlock {
                 return ItemInteractionResult.SUCCESS;
             }
 
-            boolean isInGroup = stack.is(SWORDS);
-            boolean isWeapon = stack.is(ItemTags.SWORDS) || stack.is(ItemTags.WEAPON_ENCHANTABLE) || stack.is(ItemTags.AXES) || isInGroup;
+            boolean isWeapon = SDServerConfig.canDisplay(stack);
 
             boolean isDisplayEmpty = displayTile.getSword().isEmpty();
             if (isDisplayEmpty && isWeapon) {
@@ -142,7 +142,7 @@ public class SwordDisplayBlock extends Block implements EntityBlock {
     @SuppressWarnings("deprecation")
     @Override
     public boolean hasAnalogOutputSignal(BlockState state) {
-        return true;
+        return SDServerConfig.comparatorOutput();
     }
 
     @SuppressWarnings("deprecation")
