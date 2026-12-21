@@ -1,19 +1,17 @@
 package com.sofodev.sworddisplay.data.server;
 
 import com.sofodev.sworddisplay.registry.ModBlocks;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.world.item.Items;
 
-import java.util.concurrent.CompletableFuture;
-
 public final class SDRecipeProvider extends RecipeProvider {
-    private SDRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public SDRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -137,21 +135,5 @@ public final class SDRecipeProvider extends RecipeProvider {
             }
         }
         return false;
-    }
-
-    public static final class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-            super(output, lookupProvider);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput output) {
-            return new SDRecipeProvider(provider, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Sword Displays Recipes";
-        }
     }
 }

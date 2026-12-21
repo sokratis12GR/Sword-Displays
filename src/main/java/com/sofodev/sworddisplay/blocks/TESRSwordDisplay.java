@@ -83,7 +83,7 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile, T
             // Rotate rack-local slot positions with the block facing.
             pose.pushPose();
             pose.translate(0.5D, 0.0D, 0.5D);
-            pose.mulPose(Axis.YP.rotationDegrees(state.facing.toYRot()));
+            pose.rotate(Axis.YP.rotationDegrees(state.facing.toYRot()));
 
             final boolean eastWest = state.facing == Direction.EAST || state.facing == Direction.WEST;
             final double mountZPixels;
@@ -106,8 +106,8 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile, T
                         (mountZPixels - 8.0D) / 16.0D);
 
                 pose.scale(0.33F * rackScale, 0.44F * rackScale, 0.33F * rackScale);
-                pose.mulPose(Axis.YP.rotationDegrees(state.rackHorizontal[i] * 45.0F));
-                pose.mulPose(Axis.ZP.rotationDegrees(-state.rackTilt[i] * 45.0F));
+                pose.rotate(Axis.YP.rotationDegrees(state.rackHorizontal[i] * 45.0F));
+                pose.rotate(Axis.ZP.rotationDegrees(-state.rackTilt[i] * 45.0F));
                 PoseStackHelper.rotateItem(pose, 180.0F, 180.0F, -45.0F);
                 state.rackSwords[i].submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
                 pose.popPose();
@@ -141,9 +141,9 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile, T
             pose.scale(0.94F, 0.94F, 0.94F);
         }
         applyIdleAnimation(pose, state.animationTicks);
-        pose.mulPose(Axis.YP.rotationDegrees(state.horizontalRotation * 45.0F));
+        pose.rotate(Axis.YP.rotationDegrees(state.horizontalRotation * 45.0F));
         applyFacingRotation(pose, state.facing, state.reverse);
-        pose.mulPose(Axis.ZP.rotationDegrees(-state.tiltRotation * 45.0F));
+        pose.rotate(Axis.ZP.rotationDegrees(-state.tiltRotation * 45.0F));
         state.sword.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
     }
@@ -171,7 +171,7 @@ public class TESRSwordDisplay implements BlockEntityRenderer<SwordDisplayTile, T
         double spinSpeed = SDClientConfig.get(SDClientConfig.SPIN_SPEED, 0.0D);
         boolean bob = SDClientConfig.get(SDClientConfig.BOB, false);
         if (bob) pose.translate(0.0D, Math.sin(ticks / 10.0D) * 0.03D, 0.0D);
-        if (spinSpeed > 0.0D) pose.mulPose(Axis.YP.rotationDegrees((float) ((ticks / 20.0D * spinSpeed) % 360.0D)));
+        if (spinSpeed > 0.0D) pose.rotate(Axis.YP.rotationDegrees((float) ((ticks / 20.0D * spinSpeed) % 360.0D)));
     }
 
     @Override

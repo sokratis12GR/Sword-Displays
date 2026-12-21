@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:weathered_chiseled_copper_sword_case_plaque"
+        "recipes": "sworddisplay:weathered_chiseled_copper_sword_case_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

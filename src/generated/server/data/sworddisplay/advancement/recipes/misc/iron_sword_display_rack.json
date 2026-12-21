@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:iron_sword_display_rack"
+        "recipes": "sworddisplay:iron_sword_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

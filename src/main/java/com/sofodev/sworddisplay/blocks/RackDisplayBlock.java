@@ -1,5 +1,6 @@
 package com.sofodev.sworddisplay.blocks;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import com.sofodev.sworddisplay.config.SDServerConfig;
@@ -52,7 +53,7 @@ public class RackDisplayBlock extends SwordDisplayBlock {
         boolean owner = SDServerConfig.canModify(tile, player);
         if (player.isShiftKeyDown() && stack.isEmpty()) {
             if (owner && !tile.getWeapon(index).isEmpty()) {
-                player.drop(tile.getWeapon(index).copy(), false);
+                player.drop(tile.getWeapon(index).copy(), false, Prediction.SERVER_ONLY);
                 tile.setWeapon(index, ItemStack.EMPTY);
             }
             return InteractionResult.SUCCESS;

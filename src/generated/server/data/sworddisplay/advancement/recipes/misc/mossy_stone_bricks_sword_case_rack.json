@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:mossy_stone_bricks_sword_case_rack"
+        "recipes": "sworddisplay:mossy_stone_bricks_sword_case_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

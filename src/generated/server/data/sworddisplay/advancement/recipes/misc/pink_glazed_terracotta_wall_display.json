@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:pink_glazed_terracotta_wall_display"
+        "recipes": "sworddisplay:pink_glazed_terracotta_wall_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

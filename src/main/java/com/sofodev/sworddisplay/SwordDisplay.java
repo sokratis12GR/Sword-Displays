@@ -26,14 +26,15 @@ public class SwordDisplay {
     public static final Logger LOGGER = LogManager.getLogger(MODID);
 
     public SwordDisplay(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.COMMON, SDConfig.SPEC);
-        modContainer.registerConfig(ModConfig.Type.SERVER, SDServerConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.LOCAL, SDConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, SDServerConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, SDClientConfig.SPEC);
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             ClientConfigScreen.register(modContainer);
         }
         modEventBus.addListener(SDClientData::gatherData);
         modEventBus.addListener(SDServerData::gatherData);
+        modEventBus.addListener(SDServerData::gatherRegistries);
         modEventBus.addListener(com.sofodev.sworddisplay.network.HorizontalRotatePayload::register);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);

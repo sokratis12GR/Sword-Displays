@@ -31,9 +31,9 @@ public final class SDBlockTagsProvider extends BlockTagsProvider {
         var pickaxe = tag(BlockTags.MINEABLE_WITH_PICKAXE);
 
         for (ModBlocks.BlockRegistryEntry entry : ModBlocks.REGISTRY_LIST) {
-            ResourceKey<Block> display = entry.blocks().displayBlock().getKey();
-            ResourceKey<Block> swordCase = entry.blocks().caseBlock().getKey();
-            ResourceKey<Block> wallDisplay = entry.blocks().wallDisplay().getKey();
+            ResourceKey<Block> display = entry.blocks().displayBlock().key();
+            ResourceKey<Block> swordCase = entry.blocks().caseBlock().key();
+            ResourceKey<Block> wallDisplay = entry.blocks().wallDisplay().key();
 
             displays.add(display, swordCase, wallDisplay);
             if (entry.isWooden()) {
@@ -44,9 +44,9 @@ public final class SDBlockTagsProvider extends BlockTagsProvider {
         }
 
         for (ModBlocks.StyledBlockEntry entry : ModBlocks.STYLED_ENTRIES) {
-            ResourceKey<Block> display = entry.blocks().displayBlock().getKey();
-            ResourceKey<Block> swordCase = entry.blocks().caseBlock().getKey();
-            ResourceKey<Block> wallDisplay = entry.blocks().wallDisplay().getKey();
+            ResourceKey<Block> display = entry.blocks().displayBlock().key();
+            ResourceKey<Block> swordCase = entry.blocks().caseBlock().key();
+            ResourceKey<Block> wallDisplay = entry.blocks().wallDisplay().key();
             displays.add(display, swordCase, wallDisplay);
             if (entry.isWooden()) axe.add(display, swordCase, wallDisplay);
             else pickaxe.add(display, swordCase, wallDisplay);

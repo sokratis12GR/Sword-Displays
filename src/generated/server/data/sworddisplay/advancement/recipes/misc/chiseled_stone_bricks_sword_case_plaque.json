@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:chiseled_stone_bricks_sword_case_plaque"
+        "recipes": "sworddisplay:chiseled_stone_bricks_sword_case_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

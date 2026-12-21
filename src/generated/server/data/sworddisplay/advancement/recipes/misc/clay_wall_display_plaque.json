@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:clay_wall_display_plaque"
+        "recipes": "sworddisplay:clay_wall_display_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:purpur_pillar_wall_display"
+        "recipes": "sworddisplay:purpur_pillar_wall_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

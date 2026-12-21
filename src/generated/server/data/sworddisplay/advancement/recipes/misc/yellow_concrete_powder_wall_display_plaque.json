@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:yellow_concrete_powder_wall_display_plaque"
+        "recipes": "sworddisplay:yellow_concrete_powder_wall_display_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:exposed_cut_copper_sword_case"
+        "recipes": "sworddisplay:exposed_cut_copper_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

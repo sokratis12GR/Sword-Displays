@@ -16,4 +16,6 @@ The config screen now has three sections: **Client**, **World**, and **Common**,
 ### Common Settings
 **Disabled Materials** - Disable specific materials (e.g. dirt or white_wool) across every display family.
 
+**Note for 26.3:** config files are now named `sworddisplay-local.toml` (Common) and `sworddisplay-synced.toml` (World), following NeoForge's new config types. Settings from the old `-common` and `-server` files need to be copied over manually.
+
 Requires TheDragonLib 1.5.0 or newer.

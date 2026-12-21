@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:cracked_deepslate_bricks_sword_display"
+        "recipes": "sworddisplay:cracked_deepslate_bricks_sword_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

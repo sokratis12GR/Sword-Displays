@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:weathered_cut_copper_wall_display_plaque"
+        "recipes": "sworddisplay:weathered_cut_copper_wall_display_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

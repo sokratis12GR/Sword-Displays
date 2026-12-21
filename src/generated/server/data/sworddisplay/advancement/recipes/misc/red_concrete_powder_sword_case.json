@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:red_concrete_powder_sword_case"
+        "recipes": "sworddisplay:red_concrete_powder_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

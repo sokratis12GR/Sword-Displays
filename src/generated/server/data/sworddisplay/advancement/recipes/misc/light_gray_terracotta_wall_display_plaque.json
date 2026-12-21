@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:light_gray_terracotta_wall_display_plaque"
+        "recipes": "sworddisplay:light_gray_terracotta_wall_display_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

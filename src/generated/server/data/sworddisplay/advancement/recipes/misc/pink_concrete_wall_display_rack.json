@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:pink_concrete_wall_display_rack"
+        "recipes": "sworddisplay:pink_concrete_wall_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:black_stained_glass_sword_case_rack"
+        "recipes": "sworddisplay:black_stained_glass_sword_case_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

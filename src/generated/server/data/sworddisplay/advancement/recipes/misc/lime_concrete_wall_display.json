@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:lime_concrete_wall_display"
+        "recipes": "sworddisplay:lime_concrete_wall_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

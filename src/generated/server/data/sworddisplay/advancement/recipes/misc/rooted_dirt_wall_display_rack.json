@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:rooted_dirt_wall_display_rack"
+        "recipes": "sworddisplay:rooted_dirt_wall_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:cyan_concrete_powder_wall_display_rack"
+        "recipes": "sworddisplay:cyan_concrete_powder_wall_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

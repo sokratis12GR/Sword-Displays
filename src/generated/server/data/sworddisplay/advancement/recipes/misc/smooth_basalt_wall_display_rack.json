@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:smooth_basalt_wall_display_rack"
+        "recipes": "sworddisplay:smooth_basalt_wall_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

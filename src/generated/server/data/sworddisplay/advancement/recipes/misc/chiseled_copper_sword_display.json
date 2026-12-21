@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:chiseled_copper_sword_display"
+        "recipes": "sworddisplay:chiseled_copper_sword_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

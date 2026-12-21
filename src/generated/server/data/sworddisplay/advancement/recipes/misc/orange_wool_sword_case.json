@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:orange_wool_sword_case"
+        "recipes": "sworddisplay:orange_wool_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

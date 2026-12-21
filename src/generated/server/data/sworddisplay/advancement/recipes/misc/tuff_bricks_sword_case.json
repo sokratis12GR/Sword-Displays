@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:tuff_bricks_sword_case"
+        "recipes": "sworddisplay:tuff_bricks_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

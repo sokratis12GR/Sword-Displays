@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:gold_ore_sword_case_rack"
+        "recipes": "sworddisplay:gold_ore_sword_case_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

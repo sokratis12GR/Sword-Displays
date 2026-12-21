@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:deepslate_emerald_ore_wall_display_plaque"
+        "recipes": "sworddisplay:deepslate_emerald_ore_wall_display_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

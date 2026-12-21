@@ -1,5 +1,6 @@
 package com.sofodev.sworddisplay.blocks;
 
+import net.minecraft.util.Prediction;
 import com.mojang.authlib.GameProfile;
 import com.sofodev.sworddisplay.config.SDConfig;
 import com.sofodev.sworddisplay.config.SDServerConfig;
@@ -90,7 +91,7 @@ public class SwordDisplayBlock extends Block implements EntityBlock {
                 if (!displayTile.getSword().isEmpty() && hasOwner) {
                     ItemStack retrieved = displayTile.getSword().copy();
                     displayTile.setSword(ItemStack.EMPTY);
-                    player.drop(retrieved, false);
+                    player.drop(retrieved, false, Prediction.SERVER_ONLY);
                 }
                 return InteractionResult.SUCCESS;
             }

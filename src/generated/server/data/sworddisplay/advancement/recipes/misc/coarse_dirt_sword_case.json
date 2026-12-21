@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:coarse_dirt_sword_case"
+        "recipes": "sworddisplay:coarse_dirt_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

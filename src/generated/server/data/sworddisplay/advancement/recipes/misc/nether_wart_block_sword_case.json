@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:nether_wart_block_sword_case"
+        "recipes": "sworddisplay:nether_wart_block_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

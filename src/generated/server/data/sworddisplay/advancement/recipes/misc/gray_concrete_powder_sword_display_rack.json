@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:gray_concrete_powder_sword_display_rack"
+        "recipes": "sworddisplay:gray_concrete_powder_sword_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

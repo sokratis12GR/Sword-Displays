@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:warped_wart_block_sword_case"
+        "recipes": "sworddisplay:warped_wart_block_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

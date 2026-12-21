@@ -1,16 +1,16 @@
 package com.sofodev.sworddisplay.data.server;
 
 import com.sofodev.sworddisplay.registry.ModBlocks;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 
 import java.util.Set;
 
 public final class SDBlockLoot extends BlockLootSubProvider {
-    public SDBlockLoot(HolderLookup.Provider lookupProvider) {
-        super(Set.of(), FeatureFlags.DEFAULT_FLAGS, lookupProvider);
+    public SDBlockLoot(LootTableSubProvider.Context context) {
+        super(Set.of(), FeatureFlags.DEFAULT_FLAGS, context);
     }
 
     @Override

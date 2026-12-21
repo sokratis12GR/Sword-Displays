@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:mud_sword_case"
+        "recipes": "sworddisplay:mud_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

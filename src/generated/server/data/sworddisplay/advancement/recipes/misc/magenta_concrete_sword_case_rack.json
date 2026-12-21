@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:magenta_concrete_sword_case_rack"
+        "recipes": "sworddisplay:magenta_concrete_sword_case_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

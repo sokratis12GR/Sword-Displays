@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:end_stone_sword_case"
+        "recipes": "sworddisplay:end_stone_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

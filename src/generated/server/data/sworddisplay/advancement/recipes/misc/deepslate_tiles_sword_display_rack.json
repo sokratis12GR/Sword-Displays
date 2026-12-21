@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:deepslate_tiles_sword_display_rack"
+        "recipes": "sworddisplay:deepslate_tiles_sword_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

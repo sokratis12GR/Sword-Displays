@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:mossy_stone_bricks_wall_display"
+        "recipes": "sworddisplay:mossy_stone_bricks_wall_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

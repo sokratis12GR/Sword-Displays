@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:red_sandstone_wall_display"
+        "recipes": "sworddisplay:red_sandstone_wall_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

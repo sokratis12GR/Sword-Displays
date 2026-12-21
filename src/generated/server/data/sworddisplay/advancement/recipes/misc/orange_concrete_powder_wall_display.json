@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:orange_concrete_powder_wall_display"
+        "recipes": "sworddisplay:orange_concrete_powder_wall_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

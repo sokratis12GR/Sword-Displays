@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:pink_terracotta_sword_display_plaque"
+        "recipes": "sworddisplay:pink_terracotta_sword_display_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

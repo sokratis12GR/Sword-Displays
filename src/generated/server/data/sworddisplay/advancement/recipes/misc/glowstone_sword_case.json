@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:glowstone_sword_case"
+        "recipes": "sworddisplay:glowstone_sword_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

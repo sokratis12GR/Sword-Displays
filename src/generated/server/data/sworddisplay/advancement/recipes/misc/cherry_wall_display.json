@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:cherry_wall_display"
+        "recipes": "sworddisplay:cherry_wall_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

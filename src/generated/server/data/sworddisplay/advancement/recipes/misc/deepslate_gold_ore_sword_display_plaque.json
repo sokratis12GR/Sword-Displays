@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:deepslate_gold_ore_sword_display_plaque"
+        "recipes": "sworddisplay:deepslate_gold_ore_sword_display_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

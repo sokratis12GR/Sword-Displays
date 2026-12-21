@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:mossy_cobblestone_sword_case_plaque"
+        "recipes": "sworddisplay:mossy_cobblestone_sword_case_plaque"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

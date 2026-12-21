@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:raw_iron_block_wall_display"
+        "recipes": "sworddisplay:raw_iron_block_wall_display"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

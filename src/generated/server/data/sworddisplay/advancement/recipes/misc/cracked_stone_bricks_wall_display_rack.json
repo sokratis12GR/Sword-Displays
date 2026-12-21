@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:cracked_stone_bricks_wall_display_rack"
+        "recipes": "sworddisplay:cracked_stone_bricks_wall_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "sworddisplay:light_blue_wool_sword_display_rack"
+        "recipes": "sworddisplay:light_blue_wool_sword_display_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
