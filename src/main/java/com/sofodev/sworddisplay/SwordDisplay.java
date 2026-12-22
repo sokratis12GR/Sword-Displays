@@ -31,6 +31,7 @@ public class SwordDisplay {
         modContainer.registerConfig(ModConfig.Type.CLIENT, SDClientConfig.SPEC);
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             ClientConfigScreen.register(modContainer);
+            com.sofodev.sworddisplay.events.ClientModEvents.register(modEventBus);
         }
         modEventBus.addListener(SDClientData::gatherData);
         modEventBus.addListener(SDServerData::gatherData);

@@ -30,7 +30,7 @@ public final class SDModelProvider extends ModelProvider {
     private static final ModelTemplate WALL_DISPLAY = wallTemplate();
 
     public SDModelProvider(PackOutput output) {
-        super(output, SwordDisplay.MODID);
+        super(output);
     }
 
     @Override

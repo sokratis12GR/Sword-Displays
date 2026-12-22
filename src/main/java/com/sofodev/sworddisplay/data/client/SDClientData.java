@@ -7,7 +7,7 @@ public final class SDClientData {
     }
 
     public static void gatherData(GatherDataEvent.Client event) {
-        event.createProvider(SDModelProvider::new);
-        event.createProvider(SDLanguageProvider::new);
+        event.addProvider(SDModelProvider::new);
+        event.addProvider(SDLanguageProvider::new);
     }
 }

@@ -21,7 +21,7 @@ public final class SDBlockTagsProvider extends BlockTagsProvider {
     );
 
     public SDBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, SwordDisplay.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

@@ -12,7 +12,7 @@ public final class SDServerData {
     }
 
     public static void gatherData(GatherDataEvent.Server event) {
-        event.createProvider(SDBlockTagsProvider::new);
+        event.addProvider(SDBlockTagsProvider::new);
     }
 
     public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {

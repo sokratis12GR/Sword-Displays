@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 
 public final class SDLanguageProvider extends LanguageProvider {
     public SDLanguageProvider(PackOutput output) {
-        super(output, SwordDisplay.MODID, "en_us");
+        super(output, "en_us");
     }
 
     @Override
